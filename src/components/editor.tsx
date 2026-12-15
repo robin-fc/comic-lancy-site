@@ -21,6 +21,7 @@ import {
 } from "@/lib/resume";
 import { PhotoEditor } from "./photo";
 import { sectionIcon } from "./preview";
+import { AiRewrite } from "./ai-rewrite";
 
 export type Props = {
   resume: Resume;
@@ -368,10 +369,11 @@ export function Diagnosis({ resume: r, update }: Props) {
     { name: "经历分条描述", ok: lines.length >= 2 },
   ];
   return (
+    <>
     <div className="panel settings">
       <h3>岗位匹配 · 本地分析</h3>
       <label>
-        目标岗位 JD（用顿号分隔关键词）
+        目标岗位 JD（粘贴完整职位描述，或用顿号分隔关键词）
         <textarea
           rows={5}
           value={r.job}
@@ -398,18 +400,8 @@ export function Diagnosis({ resume: r, update }: Props) {
           {c.name} · {c.ok ? "通过" : "待补充"}
         </p>
       ))}
-      <h3>改写建议</h3>
-      {lines.length === 0 && <p>添加经历后查看建议。</p>}
-      {lines.slice(0, 4).map((t, i) => (
-        <p key={i}>
-          「{t}」<br />
-          {metric.test(t)
-            ? "可将成果提前，补充你的具体贡献和衡量周期。"
-            : "建议改为「通过 [具体方法]，" +
-              t.replace(/[。.]$/, "") +
-              "，使 [业务指标] 从 [基线] 变为 [实际结果]」。"}
-        </p>
-      ))}
     </div>
+    <AiRewrite resume={r} update={update} />
+    </>
   );
 }

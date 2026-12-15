@@ -2,11 +2,13 @@
   "name": "resume-lancy-site",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.9.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:ai": "node --test scripts/test-ai.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.91.0",

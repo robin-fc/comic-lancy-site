@@ -417,6 +417,52 @@ textarea {
   resize: vertical;
   line-height: 1.75;
 }
+.ai-actions {
+  flex-wrap: wrap;
+}
+.ai-rewrite .ai-help,
+.ai-rewrite .ai-disclosure {
+  font-size: 12px;
+}
+.ai-help a {
+  color: var(--blue);
+}
+.ai-disclosure {
+  padding: 12px;
+  background: #f3f6fc;
+  border-radius: 8px;
+}
+.ai-error {
+  color: #b03131;
+}
+.ai-suggestion {
+  border-top: 1px solid var(--border);
+  padding: 12px 0 18px;
+}
+.ai-suggestion h4 {
+  margin: 6px 0 12px;
+  overflow-wrap: anywhere;
+}
+.ai-copy {
+  white-space: pre-wrap;
+  padding: 12px;
+  background: #f8f9fc;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+.ai-proposed {
+  background: #edf3ff;
+  color: #243f70;
+}
+.spinning {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinning { animation: none; }
+}
 input:focus,
 textarea:focus {
   border-color: #6b99fd;

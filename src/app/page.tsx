@@ -286,7 +286,7 @@ export default function Home() {
         <h4>二次开发说明</h4>
         <p>
           Lancy Resume 使用 Next.js 重构编辑器和移动端预览，适配 Magic Resume 的
-          JSON 导入，并整合岗位关键词匹配、ATS 检查和本地改写建议。
+          JSON 导入，并整合岗位关键词匹配、ATS 检查和 AI 简历改写。
         </p>
         <h4>许可证与授权</h4>
         <p>
@@ -307,7 +307,7 @@ export default function Home() {
           常用文本字段，富文本将转换为纯文本，部分图片、扩展字段与样式会省略。TXT
           和 Markdown 原文会放入个人总结。
         </p>
-        <p>岗位诊断基于本地规则。导出 PDF 时请选择 A4 纸张并关闭页眉页脚。</p>
+        <p>关键词与 ATS 检查基于本地规则。AI 改写需配置自己的豆包或 DeepSeek 密钥，点击分析时会经本站服务器向所选服务商发送 JD 和可见简历条目。密钥仅暂存于当前标签页会话，不包含在导出文件中。导出 PDF 时请选择 A4 纸张并关闭页眉页脚。</p>
         <button className="primary" onClick={() => info.current?.close()}>
           知道了
         </button>
