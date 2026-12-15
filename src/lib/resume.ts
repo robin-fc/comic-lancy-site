@@ -1,3 +1,4 @@
+import { defaults, readSettings } from "./photo";
 export const fields = {
   name: "姓名",
   title: "求职意向",
@@ -46,6 +47,7 @@ export const sample = {
     location: "上海",
     website: "github.com/zhanglan",
     photo: "/avatar.svg",
+    photoConfig: defaults,
   },
   job: "React、TypeScript、Next.js、性能优化、组件库、数据可视化、跨团队协作",
   color: "#2258b1",
@@ -136,6 +138,7 @@ export function blank(): Resume {
       website: "",
       location: "",
       photo: "",
+      photoConfig: defaults,
     },
     sections: sample.sections.map((s) => ({ ...s, items: [emptyItem] })),
   };
@@ -207,10 +210,11 @@ export function parseResume(source: string): Resume {
   const photo = str(basic.photo);
   if (
     photo === "/avatar.svg" ||
-    /^data:image\/(png|jpe?g|webp);base64,/i.test(photo)
+    /^data:image\/(png|jpe?g|webp);base64,[a-z0-9+/]+=*$/i.test(photo)
   )
     r.basic.photo = photo;
   const magic = !Array.isArray(data.sections);
+  r.basic.photoConfig = readSettings(basic.photoConfig, magic);
   if (!magic && data.version !== 1) throw Error("不支持的备份版本");
   const style = magic ? record(data.globalSettings ?? {}) : data;
   const color = str(magic ? style.themeColor : style.color);

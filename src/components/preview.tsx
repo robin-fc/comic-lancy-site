@@ -1,3 +1,4 @@
+import { Portrait } from "./photo";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   BriefcaseBusiness,
@@ -28,17 +29,6 @@ const icons: Record<string, LucideIcon> = {
 };
 export function sectionIcon(kind: string) {
   return Object.hasOwn(icons, kind) ? icons[kind] : FileText;
-}
-
-export function Portrait({ src }: { src: string }) {
-  return (
-    <div
-      className="portrait"
-      role="img"
-      aria-label="简历头像"
-      style={{ backgroundImage: 'url("' + src + '")' }}
-    />
-  );
 }
 
 export function Preview({
@@ -116,7 +106,13 @@ export function Preview({
           }
         >
           <header>
-            {b.photo && <Portrait src={b.photo} />}
+            {b.photo && b.photoConfig.visible && (
+              <Portrait
+                photo={b.photo}
+                photoConfig={b.photoConfig}
+                centered={r.centered}
+              />
+            )}
             <h1>{b.name}</h1>
             <div className="role">{b.title}</div>
             <div className="contacts">

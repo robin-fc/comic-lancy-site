@@ -8,7 +8,6 @@ import {
   UserRound,
   Plus,
   Trash2,
-  Upload,
   Check,
   CircleDashed,
 } from "lucide-react";
@@ -20,7 +19,8 @@ import {
   type Resume,
   type Section,
 } from "@/lib/resume";
-import { Portrait, sectionIcon } from "./preview";
+import { PhotoEditor } from "./photo";
+import { sectionIcon } from "./preview";
 
 export type Props = {
   resume: Resume;
@@ -97,41 +97,12 @@ export function Editor({ resume: r, update }: Props) {
         </button>
         {expanded && (
           <div className="body">
-            <div className="photo">
-              {b.photo ? <Portrait src={b.photo} /> : <UserRound />}
-              <div>
-                <div className="row">
-                  <label className="upload">
-                    <Upload />
-                    {b.photo ? "更换头像" : "上传头像"}
-                    <input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        e.target.value = "";
-                        if (!file) return;
-                        if (
-                          !/^image\/(png|jpeg|webp)$/.test(file.type) ||
-                          file.size > 1024 * 1024
-                        )
-                          return alert(
-                            "请上传 1 MB 以内的 JPG、PNG 或 WebP 图片",
-                          );
-                        const reader = new FileReader();
-                        reader.onload = () =>
-                          basic({ photo: String(reader.result) });
-                        reader.readAsDataURL(file);
-                      }}
-                    />
-                  </label>
-                  {b.photo && (
-                    <button onClick={() => basic({ photo: "" })}>移除</button>
-                  )}
-                </div>
-                <small>支持 JPG、PNG、WebP，最大 1 MB</small>
-              </div>
-            </div>
+            <PhotoEditor
+              photo={b.photo}
+              photoConfig={b.photoConfig}
+              centered={r.centered}
+              onChange={basic}
+            />
             <div className="grid">
               {(Object.keys(fields) as (keyof typeof fields)[]).map((key) => (
                 <label key={key}>
